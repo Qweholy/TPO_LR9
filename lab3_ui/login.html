@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вход в систему</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; justify-content: center;
+           align-items: center; height: 100vh; margin: 0; background: #f0f2f5; }
+    .login-box { background: #fff; padding: 30px 40px; border-radius: 8px;
+                 box-shadow: 0 2px 10px rgba(0,0,0,.1); width: 320px; }
+    h1 { font-size: 22px; margin-bottom: 20px; text-align: center; }
+    label { display: block; margin: 12px 0 4px; font-size: 14px; }
+    input { width: 100%; padding: 9px; box-sizing: border-box; font-size: 15px;
+            border: 1px solid #ccc; border-radius: 4px; }
+    button { width: 100%; margin-top: 18px; padding: 10px; font-size: 16px;
+             background: #1677ff; color: #fff; border: none; border-radius: 4px;
+             cursor: pointer; }
+    button:hover { background: #0958d9; }
+    #message { margin-top: 14px; font-size: 14px; text-align: center; }
+    #message.error { color: #d93025; }
+    #message.success { color: #188038; }
+    #logout { display: none; margin-top: 18px; width: 100%; padding: 10px;
+              background: #d93025; color: #fff; border: none; border-radius: 4px;
+              cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>Вход в систему</h1>
+
+    <form id="loginForm">
+      <label for="username">Логин</label>
+      <input id="username" name="username" type="text" autocomplete="username">
+
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password" autocomplete="current-password">
+
+      <button id="loginBtn" type="submit">Войти</button>
+    </form>
+
+    <div id="message"></div>
+
+
+    <button id="logout" type="button">Выйти</button>
+  </div>
+
+  <script>
+
+    const USERS = {
+      admin: 'admin123',
+      user: 'user123'
+    };
+
+    const form = document.getElementById('loginForm');
+    const message = document.getElementById('message');
+    const logoutBtn = document.getElementById('logout');
+    const loginBtn = document.getElementById('loginBtn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      // Простейшая валидация
+      if (!username || !password) {
+        showMessage('Заполните все поля', 'error');
+        return;
+      }
+
+      if (USERS[username] && USERS[username] === password) {
+        showMessage('Вы вошли как ' + username, 'success');
+
+        form.style.display = 'none';
+        logoutBtn.style.display = 'block';
+        logoutBtn.dataset.user = username;
+      } else {
+        showMessage('Неверный логин или пароль', 'error');
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      form.style.display = 'block';
+      logoutBtn.style.display = 'none';
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      message.textContent = '';
+    });
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = type;
+    }
+  </script>
+</body>
+</html>
